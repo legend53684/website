@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KTL-XPLOIT — Krxzyuzivr, Legend536, Tr3x</title>
+  <meta name="description" content="KTL-XPLOIT — powerful executor toolkit. Run scripts, manage modules, and explore features with a built-in interactive terminal.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-1: #0b0f2a;
+      --bg-2: #081231;
+      --accent: #00aaff;
+      --accent-2: #7b61ff;
+      --muted: #9aa3b2;
+      --card: rgba(10,10,14,0.6);
+      --glass: rgba(255,255,255,0.04);
+      --radius: 12px;
+      --max-width: 1100px;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#e6f7ff;background:linear-gradient(135deg,var(--bg-1) 0%,#1a0636 60%);}
+    a{color:var(--accent);text-decoration:none;}
+    img{max-width:100%;display:block;}
+
+    /* Top Bar */
+    .top-bar{position:fixed;top:14px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));backdrop-filter:blur(6px);box-shadow:0 6px 30px rgba(0,0,0,0.45),0 0 40px rgba(0,170,255,0.06);z-index:1200;}
+    .top-left{font-weight:800;color:var(--accent);font-size:1.05rem;letter-spacing:1px;}
+    .top-center{position:absolute;left:50%;transform:translateX(-50%);font-weight:700;color:#f6fdff;font-size:0.98rem;letter-spacing:0.6px;}
+    .top-right{display:flex;gap:10px;align-items:center;}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#0080cc);color:white;font-weight:700;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600;}
+    .btn:active{transform:translateY(1px);}
+    .btn:focus{outline:3px solid rgba(0,170,255,0.14);outline-offset:2px;}
+
+    /* Background Layers */
+    .bg-particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+    .bg-rain{position:fixed;inset:0;z-index:0;pointer-events:none;}
+    .watermark{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0.03;font-weight:900;color:#fff;font-size:220px;letter-spacing:12px;transform:translateY(-10%);}
+    @media (max-width:800px){.watermark{font-size:120px;}}
+
+    /* Page Layout */
+    .wrap{position:relative;z-index:4;max-width:var(--max-width);margin:0 auto;padding:130px 24px 48px;}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:40px 0;}
+    @media (max-width:980px){.hero{grid-template-columns:1fr;gap:24px}.top-center{display:none;}}
+
+    .hero-left h1{font-size:clamp(2.2rem,4vw,4rem);margin:0 0 14px;line-height:1.02;}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:6px 10px;border-radius:8px;font-weight:700;color:#001017;margin-bottom:14px;}
+    .lead{color:#d6f7ff;max-width:70ch;font-size:1.05rem;margin-bottom:22px;}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(7,8,12,0.6);border:1px solid rgba(255,255,255,0.03);}
+    .mock{border-radius:16px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:inset 0 0 40px rgba(0,0,0,0.6);min-height:320px;display:flex;align-items:center;justify-content:center;}
+    .mock .screen{width:100%;height:100%;background:linear-gradient(180deg,#040414, #081231);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--accent);}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0;}
+    @media (max-width:980px){.features{grid-template-columns:repeat(1,1fr);}}
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);min-height:120px;}
+    .feature h3{margin:0 0 8px;}
+    .feature p{margin:0;color:var(--muted);}
+    .terminal{margin-top:26px;background:linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.35));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);}
+    .term-output{min-height:120px;color:#bfefff;white-space:pre-wrap;font-family:monospace;font-size:0.94rem;}
+    .term-input{display:flex;gap:8px;margin-top:12px;align-items:center;}
+    .term-input input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-family:monospace;}
+    .cta-strip{display:flex;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(90deg, rgba(0,170,255,0.06), rgba(123,97,255,0.03));padding:18px;border-radius:12px;margin:36px 0;border:1px solid rgba(255,255,255,0.02);}
+    footer{margin-top:40px;padding:28px 18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);}
+    .footer-grid{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+    .madeby{font-weight:700;color:var(--accent);}
+    .muted{color:var(--muted);}
+    .pill{display:inline-block;background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-weight:700;}
+  </style>
+</head>
+<body>
+
+  <div class="bg-particles" aria-hidden="true"></div>
+  <div class="bg-rain" id="bgRain" aria-hidden="true"></div>
+  <div class="watermark">KTL-XPLOIT</div>
+
+  <div class="top-bar">
+    <div class="top-left">KTL</div>
+    <div class="top-center">ktl-xploit</div>
+    <div class="top-right">
+      <button class="btn" id="downloadBtn">Download</button>
+      <button class="btn secondary" id="docsBtn">Docs</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">NEW • v1.3</div>
+        <h1>KTL-XPLOIT — Powerful & Modular Executor</h1>
+        <p class="lead">Developed by Krxzyuzivr, Legend536, and Tr3x, KTL-XPLOIT is a modern executor toolkit designed to safely run scripts, manage modules, and test advanced runtime behaviors with a built-in interactive terminal. Lightweight, fast, and modular for any power user.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn" id="heroDownload">Download Build</button>
+          <button class="btn secondary" id="heroTry">Try Demo Terminal</button>
+          <div style="display:flex;align-items:center;gap:10px" class="muted">
+            <span class="pill">v1.3</span>
+            <small class="muted">Stable • 2025</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="mock card">
+          <div class="screen" aria-hidden="true">Preview Screen — <strong style="color:var(--accent)">KTL</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin:0 0 12px">What it does</h2>
+      <div class="features" role="list">
+        <div class="feature" role="listitem"><h3>Fast Execution</h3><p>Start scripts instantly with minimal resource usage.</p></div>
+        <div class="feature" role="listitem"><h3>Modular Loader</h3><p>Add or remove modules on demand without bloat.</p></div>
+        <div class="feature" role="listitem"><h3>Interactive Terminal</h3><p>Test commands, run scripts, and debug in real-time.</p></div>
+        <div class="feature" role="listitem"><h3>Script Library</h3><p>Curated starter scripts and examples included.</p></div>
+        <div class="feature" role="listitem"><h3>Secure Loading</h3><p>Integrity checks prevent accidental or malicious errors.</p></div>
+        <div class="feature" role="listitem"><h3>Customizable UI</h3><p>Polished interface with full responsiveness and theme support.</p></div>
+      </div>
+    </section>
+
+    <section class="terminal card" aria-label="Interactive terminal demo">
+      <div class="term-output" id="termOutput">Type 'help' and press Enter</div>
+      <div class="term-input">
+        <span class="muted">›</span>
+        <input id="termInput" placeholder="help">
+        <button class="btn" id="termSend">Run</button>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <strong style="font-size:1.05rem">Ready to run scripts?</strong>
+        <div class="muted">Download KTL-XPLOIT or join our Discord to explore features.</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn" id="downloadStrip">Download v1.3</button>
+        <a class="btn" href="https://discord.gg/AbRMNve72x" target="_blank">Join Discord</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="madeby">Made by Krxzyuzivr, Legend536, Tr3x</div>
+          <div class="muted">Crafted with care and attention to performance</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="muted" href="#">Privacy</a>
+          <a class="muted" href="#">Terms</a>
+          <a class="muted" href="#">Contact</a>
+        </div>
+      </div>
+      <small class="muted" style="display:block;margin-top:12px">© 2025 KTL-XPLOIT • All rights reserved</small>
+    </footer>
+
+  </main>
+</body>
+</html>
